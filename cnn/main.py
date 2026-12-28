@@ -2,9 +2,15 @@
 
 import customtkinter as ctk
 import tkinter as tk
+from pathlib import Path
+import sys
 import torch
-import torch.nn.functional as F
-from core import CNNMnistModel
+from model import CNNMnistModel
+
+
+def _resource_path(filename):
+    bundle_dir = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent))
+    return bundle_dir / filename
 
 
 class Window(ctk.CTk):
@@ -118,7 +124,11 @@ class Window(ctk.CTk):
 
         self.model = CNNMnistModel()
         self.model.load_state_dict(
-            torch.load('output.pth')
+            torch.load(
+                _resource_path('output.pth'),
+                map_location='cpu',
+                weights_only=True,
+            )
         )
         self.model.eval()
 

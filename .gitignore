@@ -1,0 +1,10 @@
+# Generated application builds
+/release/
+/build/
+/dist/
+
+# Python environments and bytecode
+cnn/.venv/
+__pycache__/
+cnn/__pycache__/
+*.py[cod]

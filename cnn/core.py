@@ -7,6 +7,7 @@ import torchvision, torch
 from torchvision.transforms import functional
 import os, random
 import matplotlib.pyplot as plt
+from model import CNNMnistModel
 
 
 def img_preprocess(img: Image.Image) -> Tensor:
@@ -42,31 +43,6 @@ test_loader = DataLoader(
     batch_size=64,
     shuffle=False
 )
-
-class CNNMnistModel(nn.Module):
-    def __init__(self):
-        super().__init__()
-
-        self.conv1 = nn.Conv2d(1, 16, 3)
-        self.relu1 = nn.ReLU()
-        self.pool1 = nn.MaxPool2d(2)
-
-        self.conv2 = nn.Conv2d(16, 32, 3)
-        self.relu2 = nn.ReLU()
-        self.pool2 = nn.MaxPool2d(2)
-        self.flatten = nn.Flatten()
-        self.fc1 = nn.Linear(32*5*5, 128)
-        self.relu3 = nn.ReLU()
-        self.fc2 = nn.Linear(128, 10)
-
-    def forward(self, x):
-        x = self.pool1(self.relu1(self.conv1(x)))
-        x = self.pool2(self.relu2(self.conv2(x)))
-
-        x = self.flatten(x)
-        x = self.relu3(self.fc1(x))
-        x = self.fc2(x)
-        return x
 
 cnnmodel = CNNMnistModel()
 criterion = nn.CrossEntropyLoss()
